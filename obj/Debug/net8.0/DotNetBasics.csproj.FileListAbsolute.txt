@@ -1,0 +1,14 @@
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\bin\Debug\net8.0\DotNetBasics.exe
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\bin\Debug\net8.0\DotNetBasics.deps.json
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\bin\Debug\net8.0\DotNetBasics.runtimeconfig.json
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\bin\Debug\net8.0\DotNetBasics.dll
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\bin\Debug\net8.0\DotNetBasics.pdb
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.AssemblyInfoInputs.cache
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.AssemblyInfo.cs
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.csproj.CoreCompileInputs.cache
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.dll
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\refint\DotNetBasics.dll
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.pdb
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.genruntimeconfig.cache
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\ref\DotNetBasics.dll
