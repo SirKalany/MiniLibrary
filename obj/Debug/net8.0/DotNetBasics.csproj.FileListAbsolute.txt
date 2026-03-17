@@ -12,3 +12,4 @@ C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\refint\DotN
 C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.pdb
 C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.genruntimeconfig.cache
 C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\ref\DotNetBasics.dll
+C:\Users\Slysi\Documents\GitHubProjects\MiniLibrary\obj\Debug\net8.0\DotNetBasics.sourcelink.json

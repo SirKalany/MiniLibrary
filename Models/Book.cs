@@ -1,12 +1,12 @@
 namespace DotNetBasics.Models;
 
-// 📌 CONCEPT: Interface — defines a contract any class can implement
+// Interface, defines a contract any class can implement
 public interface IDisplayable
 {
     void Display();
 }
 
-// 📌 CONCEPT: Enum — a named set of constants
+// Enum, a named set of constants
 public enum Genre
 {
     Fiction,
@@ -16,7 +16,7 @@ public enum Genre
     Fantasy
 }
 
-// 📌 CONCEPT: Class with Properties, Constructor, and Method
+// Class with Properties, Constructor, and Method
 public class Book : IDisplayable
 {
     // Auto-implemented properties (get/set)
@@ -27,7 +27,15 @@ public class Book : IDisplayable
     public int Year { get; set; }
     public bool IsAvailable { get; set; }
 
-    // 📌 CONCEPT: Constructor
+    // Collection property, each book owns its reviews
+    public List<Review> Reviews { get; set; } = new();
+
+    // Computed, read-only property using LINQ
+    public double? AverageRating => Reviews.Count == 0
+        ? null                                      // null if no reviews yet
+        : Reviews.Average(r => r.Rating);           // LINQ Average()
+
+    // Constructor
     public Book(int id, string title, string author, Genre genre, int year)
     {
         Id = id;
@@ -38,13 +46,19 @@ public class Book : IDisplayable
         IsAvailable = true; // default value
     }
 
-    // 📌 CONCEPT: Implementing an interface method
+    // Implementing an interface method
     public void Display()
     {
         string status = IsAvailable ? "✅ Available" : "❌ Checked Out";
-        Console.WriteLine($"  [{Id}] \"{Title}\" by {Author} ({Year}) — {Genre} — {status}");
+
+        // Null-coalescing — show rating or "No ratings" if null
+        string ratingStr = AverageRating.HasValue
+            ? $"⭐ {AverageRating.Value:F1} ({Reviews.Count} review{(Reviews.Count == 1 ? "" : "s")})"
+            : "⭐ No ratings";
+
+        Console.WriteLine($"  [{Id}] \"{Title}\" by {Author} ({Year}) — {Genre} — {status} — {ratingStr}");
     }
 
-    // 📌 CONCEPT: Override ToString() from base class (object)
+    // Override ToString() from base class (object)
     public override string ToString() => $"\"{Title}\" by {Author}";
 }

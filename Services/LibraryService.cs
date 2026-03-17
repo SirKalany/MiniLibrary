@@ -2,14 +2,14 @@ using DotNetBasics.Models;
 
 namespace DotNetBasics.Services;
 
-// 📌 CONCEPT: A service class that encapsulates business logic
+// A service class that encapsulates business logic
 public class LibraryService
 {
-    // 📌 CONCEPT: Generic List<T> — a strongly-typed collection
+    // Generic List<T> — a strongly-typed collection
     private readonly List<Book> _books = new();
     private int _nextId = 1;
 
-    // 📌 CONCEPT: Method with parameters
+    // Method with parameters
     public void AddBook(string title, string author, Genre genre, int year)
     {
         var book = new Book(_nextId++, title, author, genre, year);
@@ -17,7 +17,7 @@ public class LibraryService
         Console.WriteLine($"  ✔ Added {book}");
     }
 
-    // 📌 CONCEPT: LINQ — Language Integrated Query (like SQL for collections)
+    // LINQ — Language Integrated Query (like SQL for collections)
     public void ListAllBooks()
     {
         if (_books.Count == 0)
@@ -32,14 +32,14 @@ public class LibraryService
             book.Display(); // calls the interface method
     }
 
-    // 📌 CONCEPT: Return type, nullable (Book?)
+    // Return type, nullable (Book?)
     public Book? FindById(int id)
     {
         // FirstOrDefault returns null if nothing matches
         return _books.FirstOrDefault(b => b.Id == id);
     }
 
-    // 📌 CONCEPT: LINQ filtering with Where()
+    // LINQ filtering with Where()
     public void SearchByGenre(Genre genre)
     {
         var results = _books.Where(b => b.Genre == genre).ToList();
@@ -54,7 +54,7 @@ public class LibraryService
         results.ForEach(b => b.Display());
     }
 
-    // 📌 CONCEPT: Exception handling with try/catch
+    // Exception handling with try/catch
     public void CheckOutBook(int id)
     {
         try
@@ -94,24 +94,110 @@ public class LibraryService
         Console.WriteLine($"  ✔ Returned {book}. Thanks!");
     }
 
-    // 📌 CONCEPT: LINQ aggregates — Count, Any, Average
+    // LINQ aggregates — Count, Any, Average
     public void ShowStats()
     {
         int total = _books.Count;
         int available = _books.Count(b => b.IsAvailable);
         bool hasScifi = _books.Any(b => b.Genre == Genre.Science);
 
-        // 📌 CONCEPT: String interpolation
+        // String interpolation
         Console.WriteLine($"  Total books : {total}");
         Console.WriteLine($"  Available   : {available}");
         Console.WriteLine($"  Checked out : {total - available}");
         Console.WriteLine($"  Has Science : {hasScifi}");
 
-        // 📌 CONCEPT: LINQ grouping
+        // LINQ grouping
         var byGenre = _books
             .GroupBy(b => b.Genre)
             .Select(g => $"{g.Key}({g.Count()})");
 
         Console.WriteLine($"  By genre    : {string.Join(", ", byGenre)}");
+
+        // LINQ chaining + nullable filtering with Where(b => b.AverageRating != null)
+        var topRated = _books
+            .Where(b => b.AverageRating != null)
+            .OrderByDescending(b => b.AverageRating)
+            .FirstOrDefault();
+
+        if (topRated != null)
+            Console.WriteLine($"  Top rated   : {topRated} ⭐ {topRated.AverageRating:F1}");
+        else
+            Console.WriteLine($"  Top rated   : (no reviews yet)");
+    }
+
+    // Method that finds a book and mutates its Reviews collection
+    public void AddReview(int bookId, string reviewerName, int rating, string comment)
+    {
+        var book = FindById(bookId);
+        if (book == null)
+        {
+            Console.WriteLine($"  ⚠️  No book with ID {bookId}.");
+            return;
+        }
+
+        try
+        {
+            // Review constructor will throw if rating is out of range
+            var review = new Review(reviewerName, rating, comment);
+            book.Reviews.Add(review);
+            Console.WriteLine($"  ✔ Review added for {book} — {review.Stars}");
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            Console.WriteLine($"  ⚠️  {ex.Message}");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine($"  ⚠️  {ex.Message}");
+        }
+    }
+
+    // Show all reviews for a given book
+    public void ShowReviews(int bookId)
+    {
+        var book = FindById(bookId);
+        if (book == null)
+        {
+            Console.WriteLine($"  ⚠️  No book with ID {bookId}.");
+            return;
+        }
+
+        Console.WriteLine($"  Reviews for {book}:");
+
+        if (book.Reviews.Count == 0)
+        {
+            Console.WriteLine("  (no reviews yet)");
+            return;
+        }
+
+        // 📌 CONCEPT: LINQ ordering on a nested list
+        foreach (var review in book.Reviews.OrderByDescending(r => r.Rating))
+            review.Display();
+
+        Console.WriteLine($"  ─────────────────────────────────");
+        Console.WriteLine($"  Average: ⭐ {book.AverageRating:F1} / 5.0");
+    }
+
+    // Returning a sorted list, useful pattern for reporting
+    public void ShowTopRated(int count = 3)
+    {
+        // LINQ chaining, filter, sort, take N
+        var top = _books
+            .Where(b => b.Reviews.Count > 0)
+            .OrderByDescending(b => b.AverageRating)
+            .ThenByDescending(b => b.Reviews.Count)  // tiebreak: more reviews wins
+            .Take(count)
+            .ToList();
+
+        if (top.Count == 0)
+        {
+            Console.WriteLine("  No reviewed books yet.");
+            return;
+        }
+
+        Console.WriteLine($"  Top {top.Count} rated book(s):");
+        foreach (var (book, i) in top.Select((b, i) => (b, i)))
+            Console.WriteLine($"  #{i + 1} ⭐ {book.AverageRating:F1} — {book}  ({book.Reviews.Count} review{(book.Reviews.Count == 1 ? "" : "s")})");
     }
 }

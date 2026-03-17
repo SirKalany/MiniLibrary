@@ -1,5 +1,5 @@
-// 📌 CONCEPT: Top-level statements (no class/Main boilerplate needed in C# 9+)
-// 📌 CONCEPT: 'using' — imports a namespace so you don't need full type names
+// Top-level statements (no class/Main boilerplate needed in C# 9+)
+// 'using' — imports a namespace so you don't need full type names
 using DotNetBasics.Models;
 using DotNetBasics.Services;
 
@@ -8,7 +8,7 @@ Console.WriteLine("║    📚 .NET Basics — Library App   ║");
 Console.WriteLine("╚══════════════════════════════════╝");
 Console.WriteLine();
 
-// 📌 CONCEPT: Instantiating a class with 'new'
+// Instantiating a class with 'new'
 var library = new LibraryService();
 
 // Seed some books
@@ -20,7 +20,17 @@ library.AddBook("The Hobbit",              "J.R.R. Tolkien",  Genre.Fantasy,    
 library.AddBook("Clean Code",              "Robert Martin",   Genre.NonFiction, 2008);
 library.AddBook("The Martian",             "Andy Weir",       Genre.Science,    2011);
 
-// 📌 CONCEPT: Interactive loop
+// Seed some reviews
+Console.WriteLine("── Seeding reviews...");
+library.AddReview(1, "Alice",   5, "An absolute masterpiece of sci-fi worldbuilding.");
+library.AddReview(1, "Bob",     4, "Dense but worth every page.");
+library.AddReview(2, "Carol",   5, "Changed how I think about time and space.");
+library.AddReview(4, "Dave",    5, "A timeless classic. Perfect for all ages.");
+library.AddReview(5, "Eve",     4, "Essential reading for any developer.");
+library.AddReview(5, "Frank",   3, "Good principles, but examples feel dated.");
+library.AddReview(6, "Grace",   5, "Funny and gripping — couldn't put it down.");
+
+// Interactive loop
 bool running = true;
 while (running)
 {
@@ -31,15 +41,18 @@ while (running)
     Console.WriteLine("  3. Check out a book");
     Console.WriteLine("  4. Return a book");
     Console.WriteLine("  5. Show stats");
-    Console.WriteLine("  6. Exit");
+    Console.WriteLine("  6. Add a review");
+    Console.WriteLine("  7. Show reviews for a book");
+    Console.WriteLine("  8. Show top rated books");
+    Console.WriteLine("  9. Exit");
     Console.Write("Choose: ");
 
-    // 📌 CONCEPT: Reading user input
+    // Reading user input
     string? input = Console.ReadLine();
 
     Console.WriteLine();
 
-    // 📌 CONCEPT: Switch expression (modern C# pattern)
+    // Switch expression (modern C# pattern)
     switch (input)
     {
         case "1":
@@ -59,7 +72,7 @@ while (running)
             }
             else
             {
-                Console.WriteLine("  ⚠️  Invalid genre.");
+                Console.WriteLine("Invalid genre.");
             }
             break;
 
@@ -69,7 +82,7 @@ while (running)
             if (int.TryParse(Console.ReadLine(), out int checkOutId))
                 library.CheckOutBook(checkOutId);
             else
-                Console.WriteLine("  ⚠️  Please enter a valid number.");
+                Console.WriteLine("Please enter a valid number.");
             break;
 
         case "4":
@@ -77,7 +90,7 @@ while (running)
             if (int.TryParse(Console.ReadLine(), out int returnId))
                 library.ReturnBook(returnId);
             else
-                Console.WriteLine("  ⚠️  Please enter a valid number.");
+                Console.WriteLine("Please enter a valid number.");
             break;
 
         case "5":
@@ -86,12 +99,47 @@ while (running)
             break;
 
         case "6":
+            Console.Write("Enter book ID to review: ");
+            if (!int.TryParse(Console.ReadLine(), out int reviewBookId))
+            {
+                Console.WriteLine("Please enter a valid number.");
+                break;
+            }
+            Console.Write("Your name: ");
+            string? reviewerName = Console.ReadLine() ?? "";
+
+            Console.Write("Rating (1-5): ");
+            if (!int.TryParse(Console.ReadLine(), out int rating))
+            {
+                Console.WriteLine("Please enter a valid number.");
+                break;
+            }
+            Console.Write("Comment (optional): ");
+            string? comment = Console.ReadLine() ?? "";
+
+            library.AddReview(reviewBookId, reviewerName, rating, comment);
+            break;
+
+        case "7":
+            Console.Write("Enter book ID: ");
+            if (int.TryParse(Console.ReadLine(), out int showReviewsId))
+                library.ShowReviews(showReviewsId);
+            else
+                Console.WriteLine("Please enter a valid number.");
+            break;
+
+        case "8":
+            Console.WriteLine("── Top Rated Books ──");
+            library.ShowTopRated();
+            break;
+
+        case "9":
             running = false;
-            Console.WriteLine("  Goodbye! 👋");
+            Console.WriteLine("  Goodbye!   ");
             break;
 
         default:
-            Console.WriteLine("  ⚠️  Unknown option, try 1–6.");
+            Console.WriteLine("Unknown option, try 1–9.");
             break;
     }
 }
